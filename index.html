@@ -18,6 +18,7 @@
   <meta name="twitter:image" content="https://adebabay.app/og-image.png" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
 
     :root {
       --green: #1A5C3A;
@@ -137,6 +138,9 @@
     .store-btn-icon { font-size: 22px; }
     .store-btn-sub { font-size: 11px; font-weight: 400; color: var(--text-muted); display: block; text-align: left; }
     .store-btn-label { display: block; text-align: left; }
+    .store-btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.5); box-shadow: none; }
+    .store-btn-ghost:hover { background: rgba(255,255,255,0.12); box-shadow: none; }
+    .store-btn-ghost .store-btn-sub { color: rgba(255,255,255,0.7); }
 
     /* ── SECTION SHARED ── */
     section { padding: 72px 24px; }
@@ -214,23 +218,44 @@
     /* ── FOR BUSINESSES ── */
     .for-business { background: var(--bg); }
     .biz-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
     }
     .biz-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 14px;
+      border-radius: 20px;
+      padding: 9px 16px;
+      font-size: 13px;
       font-weight: 600;
     }
-    .biz-pill span:first-child { font-size: 20px; }
+    .biz-pill span:first-child { font-size: 16px; }
+    .biz-shots {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .biz-shots img {
+      height: 340px;
+      width: auto;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(17,24,39,0.14);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .biz-note {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
     .biz-cta {
       display: inline-block;
       background: var(--green);
@@ -285,21 +310,6 @@
       position: relative;
     }
     .pricing-card.featured { border-color: var(--green); border-width: 2px; }
-    .pricing-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--green);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
     .pricing-name { font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
     .pricing-price { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
     .pricing-price span { font-size: 15px; font-weight: 500; color: var(--text-muted); }
@@ -324,9 +334,12 @@
     @media (max-width: 600px) {
       nav { padding: 14px 16px; }
       .nav-links { display: none; }
+      .nav-right { gap: 12px; }
       .hero { padding: 60px 16px 80px; }
       section { padding: 52px 16px; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .store-buttons { flex-direction: column; align-items: stretch; }
+      .biz-shots img { height: 280px; }
     }
   </style>
 </head>
@@ -337,8 +350,8 @@
     <a class="nav-logo" href="index.html">Adebabay</a>
     <div class="nav-right">
       <div class="nav-links">
-        <a href="#features" data-en="Features" data-am="ባህሪያት">Features</a>
         <a href="#businesses" data-en="For Businesses" data-am="ለንግዶች">For Businesses</a>
+        <a href="#features" data-en="Features" data-am="ባህሪያት">Features</a>
         <a href="#pricing" data-en="Pricing" data-am="ዋጋ">Pricing</a>
         <a href="mailto:adebabayapp@gmail.com" data-en="Contact" data-am="ያግኙን">Contact</a>
       </div>
@@ -361,7 +374,7 @@
   <div class="hero">
     <div class="hero-label" data-en="East African Diaspora Marketplace" data-am="የምስራቅ አፍሪካ ዲያስፖራ ገበያ">East African Diaspora Marketplace</div>
     <h1 data-en="Buy, sell, and connect with your community" data-am="ይሸጡ፣ ይግዙ፣ ከማህበረሰብዎ ጋር ይገናኙ።">Buy, sell, and connect with your community</h1>
-    <p data-en="Adebabay connects Ethiopian, Eritrean, and East African diaspora communities across the United States — in English and Amharic." data-am="አደባባይ በዩናይትድ ስቴትስ ውስጥ ያሉ ኢትዮጵያውያን፣ ኤርትራውያን እና ሌሎች የምስራቅ አፍሪካ ዲያስፖራ ማህበረሰቦችን ያገናኛል።">Adebabay connects Ethiopian, Eritrean, and East African diaspora communities across the United States — in English and Amharic.</p>
+    <p data-en="Adebabay connects Ethiopian, Eritrean, and East African diaspora communities in the DMV and beyond — in English and Amharic." data-am="አደባባይ በዲኤምቪ አካባቢ እና ከዚያም በላይ ያሉ ኢትዮጵያውያን፣ ኤርትራውያን እና ሌሎች የምስራቅ አፍሪካ ዲያስፖራ ማህበረሰቦችን ያገናኛል።">Adebabay connects Ethiopian, Eritrean, and East African diaspora communities in the DMV and beyond — in English and Amharic.</p>
     <div class="store-buttons">
       <a class="store-btn" href="https://apps.apple.com/app/id6781082852" target="_blank" rel="noopener">
         <span class="store-btn-icon">🍎</span>
@@ -377,8 +390,53 @@
           <span class="store-btn-label" data-en="Google Play" data-am="Google Play">Google Play</span>
         </span>
       </a>
+      <a class="store-btn store-btn-ghost" href="mailto:social@adebabay.app">
+        <span class="store-btn-icon">🏪</span>
+        <span>
+          <span class="store-btn-sub" data-en="Own a business?" data-am="ንግድ አለዎት?">Own a business?</span>
+          <span class="store-btn-label" data-en="List free" data-am="በነጻ ይመዝገቡ">List free</span>
+        </span>
+      </a>
     </div>
   </div>
+
+  <!-- FOR BUSINESSES -->
+  <section class="for-business" id="businesses">
+    <div class="section-inner">
+      <div class="section-tag" data-en="For Businesses" data-am="ለንግዶች">For Businesses</div>
+      <h2 class="section-title" data-en="Grow your business with the diaspora community" data-am="ንግድዎን ከዲያስፖራ ማህበረሰብ ጋር ያሳድጉ">Grow your business with the diaspora community</h2>
+      <p class="section-sub" data-en="We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond." data-am="ንግዶችን ገና ከጅምሩ በነጻ እያስተዋወቅን ነው — አገልግሎትዎን በነጻ ያስተዋውቁ እና በዲኤምቪ አካባቢ እና ከዚያም በላይ ያሉ የዲያስፖራ ደንበኞችን ያግኙ።">We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond.</p>
+      <div class="biz-grid">
+        <div class="biz-pill"><span>🛍️</span><span data-en="Retail / Shop" data-am="ችርቻሮ / ሱቅ">Retail / Shop</span></div>
+        <div class="biz-pill"><span>🍽️</span><span data-en="Restaurant / Catering" data-am="ምግብ ቤት / ኬተሪንግ">Restaurant / Catering</span></div>
+        <div class="biz-pill"><span>💇</span><span data-en="Salon / Barber / Beauty" data-am="ሳሎን / ፀጉር ቤት">Salon / Barber / Beauty</span></div>
+        <div class="biz-pill"><span>💸</span><span data-en="Money Transfer / Remittance" data-am="የገንዘብ ዝውውር">Money Transfer / Remittance</span></div>
+        <div class="biz-pill"><span>🧾</span><span data-en="Tax Preparation / Accounting" data-am="የግብር ዝግጅት / አካውንቲንግ">Tax Preparation / Accounting</span></div>
+        <div class="biz-pill"><span>⚖️</span><span data-en="Legal Services / Notary" data-am="የሕግ አገልግሎት / ኖታሪ">Legal Services / Notary</span></div>
+        <div class="biz-pill"><span>🗣️</span><span data-en="Translation / Interpretation" data-am="ትርጉም / አስተርጓሚ">Translation / Interpretation</span></div>
+        <div class="biz-pill"><span>🏡</span><span data-en="Real Estate / Insurance" data-am="ሪል እስቴት / ኢንሹራንስ">Real Estate / Insurance</span></div>
+        <div class="biz-pill"><span>🧸</span><span data-en="Daycare / Childcare" data-am="የሕፃናት መንከባከቢያ">Daycare / Childcare</span></div>
+        <div class="biz-pill"><span>📚</span><span data-en="Tutoring / Education" data-am="ማስተማር / ትምህርት">Tutoring / Education</span></div>
+        <div class="biz-pill"><span>🏥</span><span data-en="Health & Home Care" data-am="የጤና እና የቤት እንክብካቤ">Health &amp; Home Care</span></div>
+        <div class="biz-pill"><span>🔧</span><span data-en="Auto Services" data-am="የተሽከርካሪ ጥገና">Auto Services</span></div>
+        <div class="biz-pill"><span>🧹</span><span data-en="Cleaning Services" data-am="የጽዳት አገልግሎት">Cleaning Services</span></div>
+        <div class="biz-pill"><span>💻</span><span data-en="IT / Tech Support" data-am="የቴክኖሎጂ ድጋፍ">IT / Tech Support</span></div>
+        <div class="biz-pill"><span>🛠️</span><span data-en="Home Improvement / Contracting" data-am="የቤት ዕድሳት / ኮንትራክተር">Home Improvement / Contracting</span></div>
+        <div class="biz-pill"><span>🚚</span><span data-en="Moving / Delivery" data-am="መጓጓዣ / ማድረስ">Moving / Delivery</span></div>
+        <div class="biz-pill"><span>🎉</span><span data-en="Event & Costume Rentals" data-am="የዝግጅት እና አልባሳት ኪራይ">Event &amp; Costume Rentals</span></div>
+        <div class="biz-pill"><span>🎈</span><span data-en="Event Decoration" data-am="የዝግጅት ማስጌጥ">Event Decoration</span></div>
+        <div class="biz-pill"><span>✈️</span><span data-en="Shipping / Cargo to Ethiopia" data-am="ወደ ኢትዮጵያ ጭነት መላክ">Shipping / Cargo to Ethiopia</span></div>
+        <div class="biz-pill"><span>🤝</span><span data-en="Community / Religious Organization" data-am="የማህበረሰብ / የሃይማኖት ድርጅት">Community / Religious Organization</span></div>
+      </div>
+      <div class="biz-shots">
+        <img src="screenshots/shot-business-listing.png" alt="A business listing in the Adebabay app" loading="lazy" />
+        <img src="screenshots/shot-home.png" alt="The Adebabay app home screen" loading="lazy" />
+        <img src="screenshots/shot-categories.png" alt="Browsing categories in the Adebabay app" loading="lazy" />
+      </div>
+      <p class="biz-note" data-en="✓ Early businesses list free — no card, no commitment." data-am="✓ ገና ከጅምሩ ለሚመዘገቡ ንግዶች በነጻ — ካርድ ወይም ግዴታ የለም።">✓ Early businesses list free — no card, no commitment.</p>
+      <a class="biz-cta" href="mailto:social@adebabay.app" data-en="Get Your Business Listed — Free" data-am="ንግድዎን በነጻ ያስመዝግቡ">Get Your Business Listed — Free</a>
+    </div>
+  </section>
 
   <!-- FEATURES -->
   <section class="features" id="features">
@@ -430,24 +488,6 @@
     </div>
   </section>
 
-  <!-- FOR BUSINESSES -->
-  <section class="for-business" id="businesses">
-    <div class="section-inner">
-      <div class="section-tag" data-en="For Businesses" data-am="ለንግዶች">For Businesses</div>
-      <h2 class="section-title" data-en="Grow your business with the diaspora community" data-am="ንግድዎን ከዲያስፖራ ማህበረሰብ ጋር ያሳድጉ">Grow your business with the diaspora community</h2>
-      <p class="section-sub" data-en="We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond." data-am="ንግዶችን ገና ከጅምሩ በነጻ እያስተዋወቅን ነው — አገልግሎትዎን በነጻ ያስተዋውቁ እና በዲኤምቪ አካባቢ እና ከዚያም በላይ ያሉ የዲያስፖራ ደንበኞችን ያግኙ።">We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond.</p>
-      <div class="biz-grid">
-        <div class="biz-pill"><span>🏡</span><span data-en="Real Estate / Insurance" data-am="ሪል እስቴት / ኢንሹራንስ">Real Estate / Insurance</span></div>
-        <div class="biz-pill"><span>🍽️</span><span data-en="Restaurant / Catering" data-am="ምግብ ቤት / ኬተሪንግ">Restaurant / Catering</span></div>
-        <div class="biz-pill"><span>💇</span><span data-en="Salon / Barber / Beauty" data-am="ሳሎን / ፀጉር ቤት">Salon / Barber / Beauty</span></div>
-        <div class="biz-pill"><span>⚖️</span><span data-en="Legal Services / Notary" data-am="የሕግ አገልግሎት / ኖታሪ">Legal Services / Notary</span></div>
-        <div class="biz-pill"><span>🧾</span><span data-en="Tax Prep / Accounting" data-am="የግብር ዝግጅት / አካውንቲንግ">Tax Prep / Accounting</span></div>
-        <div class="biz-pill"><span>🛍️</span><span data-en="Retail / Shop" data-am="ችርቻሮ / ሱቅ">Retail / Shop</span></div>
-      </div>
-      <a class="biz-cta" href="mailto:social@adebabay.app" data-en="Get Your Business Listed — Free" data-am="ንግድዎን በነጻ ያስመዝግቡ">Get Your Business Listed — Free</a>
-    </div>
-  </section>
-
   <!-- BILINGUAL BANNER -->
   <section class="bilingual">
     <div class="section-inner">
@@ -491,7 +531,6 @@
           </ul>
         </div>
         <div class="pricing-card featured">
-          <div class="pricing-badge" data-en="Most Popular" data-am="በጣም ተወዳጅ">Most Popular</div>
           <div class="pricing-name" data-en="Business" data-am="ቢዝነስ">Business</div>
           <div class="pricing-price">$15 <span data-en="/ month" data-am="/ ወር">/ month</span></div>
           <div class="pricing-desc" data-en="For professionals and businesses who post regularly." data-am="ለሙያተኞች እና ብዙ ጊዜ ለሚያስቀምጡ ንግዶች።">For professionals and businesses who post regularly.</div>
