@@ -235,6 +235,23 @@
       font-weight: 600;
     }
     .biz-pill span:first-child { font-size: 16px; }
+    .biz-pill-extra { display: none; }
+    .biz-grid.expanded .biz-pill-extra { display: flex; }
+    .biz-more-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 0;
+      margin-bottom: 28px;
+      cursor: pointer;
+    }
+    .biz-more-chevron { transition: transform 0.2s; }
+    .biz-more-btn.expanded .biz-more-chevron { transform: rotate(180deg); }
     .biz-shots {
       display: flex;
       gap: 16px;
@@ -406,7 +423,7 @@
       <div class="section-tag" data-en="For Businesses" data-am="ለንግዶች">For Businesses</div>
       <h2 class="section-title" data-en="Grow your business with the diaspora community" data-am="ንግድዎን ከዲያስፖራ ማህበረሰብ ጋር ያሳድጉ">Grow your business with the diaspora community</h2>
       <p class="section-sub" data-en="We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond." data-am="ንግዶችን ገና ከጅምሩ በነጻ እያስተዋወቅን ነው — አገልግሎትዎን በነጻ ያስተዋውቁ እና በዲኤምቪ አካባቢ እና ከዚያም በላይ ያሉ የዲያስፖራ ደንበኞችን ያግኙ።">We're onboarding businesses early — list your services for free and reach diaspora customers across the DMV and beyond.</p>
-      <div class="biz-grid">
+      <div class="biz-grid" id="bizGrid">
         <div class="biz-pill"><span>🛍️</span><span data-en="Retail / Shop" data-am="ችርቻሮ / ሱቅ">Retail / Shop</span></div>
         <div class="biz-pill"><span>🍽️</span><span data-en="Restaurant / Catering" data-am="ምግብ ቤት / ኬተሪንግ">Restaurant / Catering</span></div>
         <div class="biz-pill"><span>💇</span><span data-en="Salon / Barber / Beauty" data-am="ሳሎን / ፀጉር ቤት">Salon / Barber / Beauty</span></div>
@@ -415,19 +432,23 @@
         <div class="biz-pill"><span>⚖️</span><span data-en="Legal Services / Notary" data-am="የሕግ አገልግሎት / ኖታሪ">Legal Services / Notary</span></div>
         <div class="biz-pill"><span>🗣️</span><span data-en="Translation / Interpretation" data-am="ትርጉም / አስተርጓሚ">Translation / Interpretation</span></div>
         <div class="biz-pill"><span>🏡</span><span data-en="Real Estate / Insurance" data-am="ሪል እስቴት / ኢንሹራንስ">Real Estate / Insurance</span></div>
-        <div class="biz-pill"><span>🧸</span><span data-en="Daycare / Childcare" data-am="የሕፃናት መንከባከቢያ">Daycare / Childcare</span></div>
-        <div class="biz-pill"><span>📚</span><span data-en="Tutoring / Education" data-am="ማስተማር / ትምህርት">Tutoring / Education</span></div>
-        <div class="biz-pill"><span>🏥</span><span data-en="Health & Home Care" data-am="የጤና እና የቤት እንክብካቤ">Health &amp; Home Care</span></div>
-        <div class="biz-pill"><span>🔧</span><span data-en="Auto Services" data-am="የተሽከርካሪ ጥገና">Auto Services</span></div>
-        <div class="biz-pill"><span>🧹</span><span data-en="Cleaning Services" data-am="የጽዳት አገልግሎት">Cleaning Services</span></div>
-        <div class="biz-pill"><span>💻</span><span data-en="IT / Tech Support" data-am="የቴክኖሎጂ ድጋፍ">IT / Tech Support</span></div>
-        <div class="biz-pill"><span>🛠️</span><span data-en="Home Improvement / Contracting" data-am="የቤት ዕድሳት / ኮንትራክተር">Home Improvement / Contracting</span></div>
-        <div class="biz-pill"><span>🚚</span><span data-en="Moving / Delivery" data-am="መጓጓዣ / ማድረስ">Moving / Delivery</span></div>
-        <div class="biz-pill"><span>🎉</span><span data-en="Event & Costume Rentals" data-am="የዝግጅት እና አልባሳት ኪራይ">Event &amp; Costume Rentals</span></div>
-        <div class="biz-pill"><span>🎈</span><span data-en="Event Decoration" data-am="የዝግጅት ማስጌጥ">Event Decoration</span></div>
-        <div class="biz-pill"><span>✈️</span><span data-en="Shipping / Cargo to Ethiopia" data-am="ወደ ኢትዮጵያ ጭነት መላክ">Shipping / Cargo to Ethiopia</span></div>
-        <div class="biz-pill"><span>🤝</span><span data-en="Community / Religious Organization" data-am="የማህበረሰብ / የሃይማኖት ድርጅት">Community / Religious Organization</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🧸</span><span data-en="Daycare / Childcare" data-am="የሕፃናት መንከባከቢያ">Daycare / Childcare</span></div>
+        <div class="biz-pill biz-pill-extra"><span>📚</span><span data-en="Tutoring / Education" data-am="ማስተማር / ትምህርት">Tutoring / Education</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🏥</span><span data-en="Health & Home Care" data-am="የጤና እና የቤት እንክብካቤ">Health &amp; Home Care</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🔧</span><span data-en="Auto Services" data-am="የተሽከርካሪ ጥገና">Auto Services</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🧹</span><span data-en="Cleaning Services" data-am="የጽዳት አገልግሎት">Cleaning Services</span></div>
+        <div class="biz-pill biz-pill-extra"><span>💻</span><span data-en="IT / Tech Support" data-am="የቴክኖሎጂ ድጋፍ">IT / Tech Support</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🛠️</span><span data-en="Home Improvement / Contracting" data-am="የቤት ዕድሳት / ኮንትራክተር">Home Improvement / Contracting</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🚚</span><span data-en="Moving / Delivery" data-am="መጓጓዣ / ማድረስ">Moving / Delivery</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🎉</span><span data-en="Event & Costume Rentals" data-am="የዝግጅት እና አልባሳት ኪራይ">Event &amp; Costume Rentals</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🎈</span><span data-en="Event Decoration" data-am="የዝግጅት ማስጌጥ">Event Decoration</span></div>
+        <div class="biz-pill biz-pill-extra"><span>✈️</span><span data-en="Shipping / Cargo to Ethiopia" data-am="ወደ ኢትዮጵያ ጭነት መላክ">Shipping / Cargo to Ethiopia</span></div>
+        <div class="biz-pill biz-pill-extra"><span>🤝</span><span data-en="Community / Religious Organization" data-am="የማህበረሰብ / የሃይማኖት ድርጅት">Community / Religious Organization</span></div>
       </div>
+      <button class="biz-more-btn" id="bizMoreBtn" onclick="toggleBizMore()">
+        <span id="bizMoreLabel">See more</span>
+        <span class="biz-more-chevron">⌄</span>
+      </button>
       <div class="biz-shots">
         <img src="screenshots/shot-business-listing.png" alt="A business listing in the Adebabay app" loading="lazy" />
         <img src="screenshots/shot-home.png" alt="The Adebabay app home screen" loading="lazy" />
@@ -566,7 +587,14 @@
   </footer>
 
   <script>
+    let currentLang = 'en';
+    const bizMoreLabels = {
+      en: { more: 'See more', less: 'See less' },
+      am: { more: 'ተጨማሪ እይ', less: 'ያነሰ አሳይ' },
+    };
+
     function setLang(lang) {
+      currentLang = lang;
       document.querySelectorAll('[data-en]').forEach(el => {
         el.textContent = el.getAttribute('data-' + lang);
       });
@@ -575,6 +603,22 @@
       });
       document.documentElement.lang = lang === 'am' ? 'am' : 'en';
       localStorage.setItem('adebabay-lang', lang);
+
+      const bizGrid = document.getElementById('bizGrid');
+      const bizMoreLabel = document.getElementById('bizMoreLabel');
+      if (bizGrid && bizMoreLabel) {
+        const expanded = bizGrid.classList.contains('expanded');
+        bizMoreLabel.textContent = bizMoreLabels[lang][expanded ? 'less' : 'more'];
+      }
+    }
+
+    function toggleBizMore() {
+      const bizGrid = document.getElementById('bizGrid');
+      const btn = document.getElementById('bizMoreBtn');
+      const label = document.getElementById('bizMoreLabel');
+      const expanded = bizGrid.classList.toggle('expanded');
+      btn.classList.toggle('expanded', expanded);
+      label.textContent = bizMoreLabels[currentLang][expanded ? 'less' : 'more'];
     }
 
     // Restore saved language preference
